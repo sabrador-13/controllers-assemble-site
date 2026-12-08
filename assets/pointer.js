@@ -29,8 +29,8 @@
         if (!raf) raf = requestAnimationFrame(paint);
       });
     };
-    document.querySelectorAll('.card').forEach(function (el) { bind(el, 5); });
-    document.querySelectorAll('figure.fig').forEach(function (el) { bind(el, 3); });
+    document.querySelectorAll('.card').forEach(function (el) { bind(el, 2); });
+    document.querySelectorAll('figure.fig').forEach(function (el) { bind(el, 1.5); });
   }
 
   var spots = document.querySelectorAll('[data-hairline]');
@@ -40,7 +40,7 @@
     import(url).then(function (h) {
       spots.forEach(function (el) {
         var make = h[el.getAttribute('data-hairline')];
-        if (make) make(el, { intensity: 0.6, theme: 'dark', play: !calm, label: el.getAttribute('aria-label') || undefined });
+        if (make) make(el, { intensity: 0.6, theme: 'dark', label: el.getAttribute('aria-label') || undefined });
       });
     }).catch(function () {});
   }

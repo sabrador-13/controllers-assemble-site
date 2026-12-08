@@ -66,3 +66,54 @@ input,textarea,select{border-radius:12px;border-color:#C5CFDA}
 .scard.cta .hl{width:120px;margin:-6px 0 6px -8px}
 .hero .hl-hero{position:absolute;right:3%;top:50%;transform:translateY(-50%);width:380px}
 @media (max-width:960px){.hero .hl-hero{display:none}}
+
+/* ---- Polish pass, following unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 ----
+   Direction. Product: contract project controllers who budget, track, forecast and train.
+   Character: exact, steady, plain-spoken. World: month-end close, review packs, the gauge.
+   Moments: the dashboard screenshots and the hero figures. Signature: the assembled dial. */
+:root{--ease:cubic-bezier(.22,1,.36,1);--radius:16px}
+
+/* Type: hierarchy from size and colour, not heavy weight; sentence case labels */
+h1,h2,.hero h1{font-weight:600}
+h3{font-weight:600}
+.kicker,.eyebrow,.case .tag,.item .fmt,.side h3{text-transform:none;letter-spacing:0;font-weight:500}
+.kicker{font-size:15px;margin-bottom:16px}
+.eyebrow{font-size:15px;margin-bottom:8px}
+.case .tag{font-size:13px}
+.item .fmt{font-size:13px}
+.side h3{font-size:15px;font-weight:600;color:var(--navy)}
+.btn,.links a,.nextcs a,.scard .more{font-weight:600}
+.quote{font-style:normal}
+.stat b,.case .num,.cs-metric b{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat span,.cs-metric span{letter-spacing:0}
+.tbl td,.tbl th{font-variant-numeric:tabular-nums}
+.steps li:before{font-weight:600}
+
+/* Spacing on a 4px grid */
+.hero p.sub{margin:24px 0 32px}
+.hero .ctas{gap:12px}
+.cs-metric{gap:28px}
+.cs-metric div{padding-left:12px}
+.cadence{gap:12px}
+.scard .more{padding-top:16px}
+.btn{padding:12px 24px}
+
+/* Details: radius by size, not everything a pill */
+.btn{border-radius:10px}
+.links a{border-radius:8px}
+.card{border-radius:var(--radius)}
+.cadence div{border-radius:12px}
+input,textarea,select{border-radius:10px}
+.cs-metric div{border-left:2px solid rgba(157,184,214,.5)}
+
+/* Motion: one easing curve, short and small; nothing loops on its own */
+@media (prefers-reduced-motion:no-preference){
+  .scard{transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
+  .scard:hover{transform:translateY(-2px)}
+}
+.pfx .card{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.pfx .card.is-live{box-shadow:0 8px 24px rgba(15,42,68,.08)}
+.pfx .card::after{transition:opacity .18s var(--ease)}
+.pfx figure.fig{transition:transform .3s var(--ease)}
+.pfx figure.fig img{transition:transform .3s var(--ease)}
+.pfx figure.fig.is-live img{transform:scale(1.03)}
