@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controllers, Assemble | Project & Finance Controlling, Hyderabad</title>
+<meta name="description" content="Experienced controllers when you need them: project budgeting, cost control, FP&A, forecasting and training, on a contract basis. Hyderabad, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M12,45 A38,38 0 0 1 45,12' stroke='%230F2A44' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Cpath d='M55,12 A38,38 0 0 1 88,45' stroke='%233E6E9E' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Cpath d='M88,55 A38,38 0 0 1 55,88' stroke='%230F2A44' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Cpath d='M45,88 A38,38 0 0 1 12,55' stroke='%233E6E9E' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Cline x1='50' y1='50' x2='72' y2='28' stroke='%23F2A541' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%230F2A44'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0F2A44;--steel:#3E6E9E;--amber:#F2A541;--bg:#F7F8FA;--line:#E1E6EC;--muted:#4A5B6E;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:var(--white);line-height:1.6;font-size:17px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.08em;font-size:15px}
+.brand svg{width:40px;height:40px}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--navy)}
+.btn{display:inline-block;background:var(--amber);color:var(--navy);font-weight:700;padding:13px 24px;border-radius:8px;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(.95)}
+.btn.ghost{background:transparent;border:2px solid var(--white);color:var(--white)}
+.hero{background:var(--navy);color:var(--white);padding:96px 0 88px;position:relative;overflow:hidden}
+.hero .dial{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:520px;opacity:.13}
+.kicker{color:var(--amber);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.1;font-weight:800;max-width:760px;letter-spacing:-.02em}
+.hero p.sub{font-size:20px;color:#C9D6E3;max-width:640px;margin:22px 0 34px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;border-top:1px solid rgba(255,255,255,.18)}
+.stat{padding:24px 20px 0 0}.stat b{display:block;font-size:34px;font-weight:800;color:var(--white)}.stat span{color:#A9BCD0;font-size:14px}
+section{padding:88px 0}
+.alt{background:var(--bg)}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.015em;margin-bottom:14px}
+.lead{color:var(--muted);max-width:680px;font-size:18px;margin-bottom:44px}
+.eyebrow{color:var(--steel);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-bottom:10px}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:28px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:16px}
+.card .ico{width:42px;height:42px;border-radius:10px;background:#E8EFF6;display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--steel);font-weight:800}
+.industries{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--white);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.about ul{list-style:none;margin-top:22px}.about li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line)}
+.about li:before{content:"";position:absolute;left:0;top:19px;width:14px;height:4px;background:var(--amber);border-radius:2px}
+.case{border-left:4px solid var(--amber)}
+.case .num{font-size:30px;font-weight:800;color:var(--steel);line-height:1.15;margin-bottom:10px}
+.case .tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:16px;display:block}
+.person{display:flex;gap:22px;align-items:flex-start}
+.avatar{flex:0 0 88px;height:88px;border-radius:50%;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px}
+.person .role{color:var(--steel);font-weight:600;font-size:15px;margin-bottom:10px}
+.person ul{margin:10px 0 0 18px;color:var(--muted);font-size:15px}
+.creds{font-size:14px;color:var(--muted);margin-top:12px}
+.quote{font-size:18px;color:var(--muted);font-style:italic}
+.placeholder{border:2px dashed var(--line);background:transparent;text-align:center;padding:40px}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+form{display:grid;gap:16px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #C9D2DC;border-radius:8px;background:var(--white);color:var(--navy)}
+textarea{min-height:130px;resize:vertical}
+footer{background:var(--navy);color:#A9BCD0;padding:40px 0;font-size:14px}
+footer .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+footer .brand{color:var(--white)}
+@media(max-width:860px){nav ul{display:none}.g3,.g2,.about,.contact{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero .dial{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top" aria-label="Controllers, Assemble home">
+<svg viewBox="390 40 220 220" aria-hidden="true"><path d="M408.9,137.2 A92,92 0 0 1 487.2,58.9" stroke="#0F2A44" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M512.8,58.9 A92,92 0 0 1 591.1,137.2" stroke="#3E6E9E" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M591.1,162.8 A92,92 0 0 1 512.8,241.1" stroke="#0F2A44" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M487.2,241.1 A92,92 0 0 1 408.9,162.8" stroke="#3E6E9E" stroke-width="22" fill="none" stroke-linecap="round"/><line x1="500" y1="150" x2="552" y2="98" stroke="#F2A541" stroke-width="12" stroke-linecap="round"/><circle cx="500" cy="150" r="13" fill="#0F2A44"/></svg>
+CONTROLLERS, ASSEMBLE</a>
+<nav><ul><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#cases">Case studies</a></li><li><a href="#team">Team</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<a class="btn" href="#contact">Talk to us</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<svg class="dial" viewBox="390 40 220 220" aria-hidden="true"><path d="M408.9,137.2 A92,92 0 0 1 487.2,58.9" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M512.8,58.9 A92,92 0 0 1 591.1,137.2" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M591.1,162.8 A92,92 0 0 1 512.8,241.1" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M487.2,241.1 A92,92 0 0 1 408.9,162.8" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/><line x1="500" y1="150" x2="552" y2="98" stroke="#F2A541" stroke-width="10" stroke-linecap="round"/></svg>
+<p class="kicker">Project &amp; finance controlling · Hyderabad, India</p>
+<h1>Experienced controllers when you need them.</h1>
+<p class="sub">Budgeting, cost control, FP&amp;A and training, on a contract basis. We plan, track and forecast your project finances, and teach your team to run them.</p>
+<div class="ctas"><a class="btn" href="#contact">Talk to us</a><a class="btn ghost" href="#services">See our services</a></div>
+<div class="stats">
+<div class="stat"><b>13+</b><span>years of combined experience</span></div>
+<div class="stat"><b>$80M+</b><span>annual billing portfolios managed</span></div>
+<div class="stat"><b>15+</b><span>concurrent projects controlled</span></div>
+<div class="stat"><b>98%</b><span>forecast accuracy, at best</span></div>
+</div>
+</div></section>
+
+<section id="services"><div class="wrap">
+<p class="eyebrow">Services</p>
+<h2>What we take off your plate</h2>
+<p class="lead">Pick one service or combine several. Every engagement is scoped to your projects and ends with processes your team can run without us.</p>
+<div class="grid g3">
+<div class="card"><div class="ico">01</div><h3>Project budgeting and budget tracking</h3><p>Realistic project budgets, then budget vs actuals every month, so overruns show up early.</p></div>
+<div class="card"><div class="ico">02</div><h3>Project financials tracking</h3><p>Hours, costs, billing, margins and change orders tracked per project, with reporting your PMs and leadership can use.</p></div>
+<div class="card"><div class="ico">03</div><h3>FP&amp;A</h3><p>Financial planning and analysis: variance analysis, margin and profitability reviews, and management reporting.</p></div>
+<div class="card"><div class="ico">04</div><h3>Forecasting</h3><p>Monthly revenue and cost forecasts and estimates at completion, with risks flagged before month-end.</p></div>
+<div class="card"><div class="ico">05</div><h3>Cost control and cost reporting</h3><p>Spend, resource mix and subcontractor costs monitored, with variance drivers explained in plain terms.</p></div>
+<div class="card"><div class="ico">06</div><h3>In-house team training</h3><p>We train your project managers, analysts and new controllers on the financial processes they own.</p></div>
+<div class="card"><div class="ico">07</div><h3>Custom templates and trackers</h3><p>Budget, forecast and project tracking templates in Excel or Power BI, built around how your team already works.</p></div>
+</div>
+</div></section>
+
+<section id="about" class="alt"><div class="wrap about">
+<div>
+<p class="eyebrow">About us</p>
+<h2>Controllers who have run the numbers at scale</h2>
+<p class="lead" style="margin-bottom:0">Controllers, Assemble is a partnership of project controllers and FP&amp;A professionals based in Hyderabad. Together we have owned budgets, forecasts, revenue recognition, billing and cost control for large SAP implementation, engineering and telecom programs, and trained the analysts and controllers who came after us. Now we bring that discipline to your projects, on contract.</p>
+<ul>
+<li>Fixes that become team standards, not one-off patches</li>
+<li>We train your people, so the discipline stays after we leave</li>
+<li>Hands-on with SAP S/4HANA (PS, FICO, SD), Power BI and advanced Excel</li>
+</ul>
+</div>
+<div>
+<p class="eyebrow">Industries we know</p>
+<div class="industries"><span class="chip">Fortune 500</span><span class="chip">Aerospace &amp; defense</span><span class="chip">Telecom</span><span class="chip">Construction</span><span class="chip">SAP implementation programs</span></div>
+</div>
+</div></section>
+
+<section id="cases"><div class="wrap">
+<p class="eyebrow">Case studies</p>
+<h2>Results from our work</h2>
+<p class="lead">Examples from portfolios our team has controlled. Client names are kept confidential.</p>
+<div class="grid g3">
+<div class="card case"><div class="num">15 days → 3–5 days</div><h3>Faster invoice cycle</h3><p>Moved reconciliation, timesheet validation and approvals ahead of month-end, cutting the time to invoice after month-end from about 15 days to 3–5. It became the team standard.</p><span class="tag">Billing · Process design</span></div>
+<div class="card case"><div class="num">82% → 95%+</div><h3>Higher billing realization</h3><p>A checkpoint on the 25th of each month caught unbilled hours, rate errors and pending change orders before invoicing, lifting billed-to-billable realization.</p><span class="tag">Cost control · Revenue</span></div>
+<div class="card case"><div class="num">3 in 10 → 1 in 10</div><h3>Fewer milestone slips</h3><p>A milestone acceptance check two weeks before invoicing, plus risk-flagged forecasting, cut projects with slipped milestones within a year.</p><span class="tag">Forecasting · Risk</span></div>
+<div class="card case"><div class="num">~2% of target</div><h3>Product cost control</h3><p>Built the dashboard and hours tracking for a ~$8.5M annual product budget, flagged variance drivers monthly, and closed the year within about 2% of target.</p><span class="tag">Cost control · Reporting</span></div>
+<div class="card case"><div class="num">~60% fewer invoices</div><h3>Simpler SAP invoicing</h3><p>Restructured invoicing from sales orders to contract management, one WBS per client program, so clients got fewer, clearer invoices.</p><span class="tag">SAP · Billing</span></div>
+<div class="card case"><div class="num">2 days → 20 min</div><h3>Faster project setup</h3><p>Redesigned a project-creation form with the system's developers, cutting project setup from about two business days to under 20 minutes.</p><span class="tag">PMO · Process design</span></div>
+</div>
+</div></section>
+
+<section id="team" class="alt"><div class="wrap">
+<p class="eyebrow">Team</p>
+<h2>The controllers you'll work with</h2>
+<p class="lead">More team profiles are coming soon.</p>
+<div class="grid g2">
+<div class="card person"><div class="avatar">SS</div><div>
+<h3>Samyak Shrivastava</h3><p class="role">Partner · Project controls &amp; PMO</p>
+<p>5+ years managing the cost, schedule, risk and commercial side of SAP implementation and telecom programs. Controls a ~$55M annual portfolio of 15 concurrent projects for Fortune 500 aerospace &amp; defense clients.</p>
+<ul><li>Budget vs actuals, EAC and forecasting, revenue recognition</li><li>Built Power BI portfolio tracking; trains analysts and new controllers</li><li>Supported M&amp;A due diligence and integration</li></ul>
+<p class="creds">MBA Tech, NMIMS · SAFe Agilist · Certified Scrum Master · SAP Activate Project Manager</p>
+</div></div>
+<div class="card person"><div class="avatar">MM</div><div>
+<h3>M.L.S.S.N. Murthy</h3><p class="role">Partner · Project financial operations &amp; FP&amp;A</p>
+<p>7.5+ years in project financials, forecasting, budgeting, revenue recognition and billing. Has managed $80M+ annual billing portfolios, with forecast accuracy up to 98% on project revenue and margin.</p>
+<ul><li>Forecasting and planning for 50+ SAP implementation, support and product projects</li><li>Led and mentored a team of five financial operations analysts</li><li>Customer profitability, margin and order backlog reporting</li></ul>
+<p class="creds">MBA · PGDM, Financial Management · B.Com</p>
+</div></div>
+</div>
+</div></section>
+
+<section id="testimonials"><div class="wrap">
+<p class="eyebrow">Testimonials</p>
+<h2>In their words</h2>
+<div class="card placeholder"><p class="quote">Client testimonials are coming soon.</p></div>
+</div></section>
+
+<section id="contact" class="alt"><div class="wrap contact">
+<div>
+<p class="eyebrow">Contact</p>
+<h2>Tell us what you need controlled.</h2>
+<p class="lead">Share a little about your projects and where the finances need attention. We'll get back to you to talk through scope.</p>
+<p><b>Based in</b><br>Hyderabad, India</p>
+</div>
+<form method="post" action="https://formsubmit.co/CONTACT_EMAIL_HERE">
+<input type="hidden" name="_subject" value="New enquiry from controllersassemble website">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>Your name<input name="name" required></label>
+<label>Work email<input type="email" name="email" required></label>
+<label>Company<input name="company"></label>
+<label>What do you need help with?
+<select name="service"><option>Project budgeting and budget tracking</option><option>Project financials tracking</option><option>FP&amp;A</option><option>Forecasting</option><option>Cost control and cost reporting</option><option>In-house team training</option><option>Custom templates and trackers</option><option>Not sure yet</option></select></label>
+<label>Message<textarea name="message"></textarea></label>
+<button class="btn" type="submit">Send message</button>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap row">
+<span class="brand">CONTROLLERS, ASSEMBLE</span>
+<span>Experienced controllers when you need them. · Hyderabad, India</span>
+</div></footer>
+</body>
+</html>
