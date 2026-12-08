@@ -38,7 +38,7 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;font-weight:800;letter-spac
 .lead{color:var(--muted);max-width:680px;font-size:18px;margin-bottom:44px}
 .eyebrow{color:var(--steel);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-bottom:10px}
 .grid{display:grid;gap:22px}
-.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
 .card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:28px}
 .card h3{font-size:19px;margin-bottom:8px}
 .card p{color:var(--muted);font-size:16px}
@@ -77,7 +77,8 @@ footer .brand{color:var(--white)}
 .scard:hover{border-color:var(--steel);transform:translateY(-2px)}
 .scard .more{margin-top:auto;padding-top:14px;color:var(--steel);font-weight:700;font-size:14px}
 .scard.cta{background:var(--navy);border-color:var(--navy)}.scard.cta h3{color:#fff}.scard.cta p{color:#C9D6E3}
-@media(max-width:860px){nav ul{display:none}.g3,.g2,.about,.contact{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero .dial{display:none}}
+@media(max-width:1060px){.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){nav ul{display:none}.g4,.g3,.g2,.about,.contact{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero .dial{display:none}}
 </style>
 </head>
 <body>
@@ -108,7 +109,7 @@ CONTROLLERS, ASSEMBLE</a>
 <p class="eyebrow">Services</p>
 <h2>What we take off your plate</h2>
 <p class="lead">Pick one service or combine several. Every engagement is scoped to your projects and ends with processes your team can run without us.</p>
-<div class="grid g3">
+<div class="grid g4">
 <a class="card scard" href="services/project-budgeting.html"><div class="ico">01</div><h3>Project budgeting and budget tracking</h3><p>Realistic project budgets, then budget vs actuals every month, so overruns show up early.</p><span class="more">How we work →</span></a>
 <a class="card scard" href="services/project-financials.html"><div class="ico">02</div><h3>Project financials tracking</h3><p>Hours, costs, billing, margins and change orders tracked per project, with reporting your PMs and leadership can use.</p><span class="more">How we work →</span></a>
 <a class="card scard" href="services/fpa.html"><div class="ico">03</div><h3>FP&amp;A</h3><p>Financial planning and analysis: variance analysis, margin and profitability reviews, and management reporting.</p><span class="more">How we work →</span></a>
@@ -116,6 +117,8 @@ CONTROLLERS, ASSEMBLE</a>
 <a class="card scard" href="services/cost-control.html"><div class="ico">05</div><h3>Cost control and cost reporting</h3><p>Spend, resource mix and subcontractor costs monitored, with variance drivers explained in plain terms.</p><span class="more">How we work →</span></a>
 <a class="card scard" href="services/team-training.html"><div class="ico">06</div><h3>In-house team training</h3><p>We train your project managers, analysts and new controllers on the financial processes they own.</p><span class="more">How we work →</span></a>
 <a class="card scard" href="services/templates-trackers.html"><div class="ico">07</div><h3>Custom templates and trackers</h3><p>Budget, forecast and project tracking templates in Excel or Power BI, built around how your team already works.</p><span class="more">How we work →</span></a>
+<a class="card scard cta" href="#contact"><h3>Not sure where to start?</h3><p>Book a short discovery call. We will look at where your project finances need attention and suggest the right mix of services.</p><span class="btn" style="margin-top:14px">Book a call</span></a>
+
 </div>
 </div></section>
 
