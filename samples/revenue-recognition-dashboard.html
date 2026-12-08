@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue Recognition &amp; Month-End Close Dashboard</title>
+<style>
+:root{color-scheme:light;--page:#f6f7f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--line:#d0d7e2;
+--s1:#257de0;--s2:#f47230;--plan:#9c9c9c;--navy:#1f3864;--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;--chip:#eaf1fb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--line:#383838;
+--s1:#338ced;--s2:#e76624;--plan:#7a7a7a;--navy:#cce3fd;--chip:#1e2a3a}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--line:#383838;
+--s1:#338ced;--s2:#e76624;--plan:#7a7a7a;--navy:#cce3fd;--chip:#1e2a3a}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 "Segoe UI",Calibri,system-ui,-apple-system,sans-serif}
+header{padding:20px 24px 8px;max-width:1280px;margin:0 auto}
+h1{margin:0;font-size:22px;color:var(--navy)}.sub{color:var(--ink2);font-size:13px}
+.banner{margin-top:10px;padding:6px 10px;border-left:4px solid var(--crit);background:var(--surface);font-size:12px;color:var(--ink2)}
+main{max-width:1280px;margin:0 auto;padding:8px 24px 32px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 16px}
+.filters label{font-size:12px;color:var(--ink2)}select,button{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+button{cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--ink2);font-weight:600}.kpi .v{font-size:26px;font-weight:700;margin-top:2px}.kpi .s{font-size:12px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}.toggle button{border:0;border-radius:0}.toggle button.on{background:var(--s1);color:#fff}.note{font-size:12px;color:var(--ink2);margin-top:8px}.pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;font-weight:700;background:var(--chip)}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card h2{font-size:15px;margin:0 0 2px}.card .d{font-size:12px;color:var(--ink2);margin-bottom:8px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);margin-bottom:4px;flex-wrap:wrap}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink2);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;z-index:9;white-space:nowrap}
+.full{grid-column:1/-1}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--ink2);cursor:pointer;user-select:none}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.st{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12px}.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+tr.sel td{background:var(--chip)}tbody tr{cursor:pointer}
+footer{max-width:1280px;margin:0 auto;padding:0 24px 24px;color:var(--ink2);font-size:12px}
+#je td{white-space:normal}</style>
+</head>
+<body>
+<header>
+  <h1>Revenue Recognition &amp; Month-End Close Dashboard</h1>
+  <div class="sub">ABC Manufacturing (fictional) &middot; SAP S/4HANA implementation, license and maintenance &middot; MSA $1.5M &middot; January 2026 close &middot; AR as of 8-Dec-26 &middot; $ in thousands</div>
+  <div class="banner">ILLUSTRATIVE SAMPLE - all companies, people and figures are fictional mock data. Not from any employer or client.</div>
+</header>
+<main>
+  <div class="filters">
+    <label>License treatment <span class="toggle" id="tLic"><button data-v="rta" class="on">Right-to-access (12 mo.)</button><button data-v="rtu">Right-to-use (point in time)</button></span></label>
+    <label>Pending $20K expenses <span class="toggle" id="tExp"><button data-v="out" class="on">Exclude</button><button data-v="accr">Accrue as cost</button></span></label>
+    <label>Client acceptance <span class="toggle" id="tAcc"><button data-v="pend" class="on">Pending</button><button data-v="done">Received</button></span></label>
+    <button id="reset">Reset</button>
+    <button id="theme" title="Toggle light or dark">Theme</button>
+  </div>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <div class="card"><h2>January revenue by stream</h2><div class="d">Recognized revenue, $K. Hover for the basis of each number.</div><svg id="streams" viewBox="0 0 640 205"></svg></div>
+    <div class="card"><h2>Contract vs approved PO</h2><div class="d">$K by component. The maintenance PO is $50K short of the MSA, and a $50K change order is still unsigned.</div>
+      <div class="legend"><span><i style="background:var(--plan)"></i>MSA value</span><span><i style="background:var(--s1)"></i>Approved PO</span></div>
+      <svg id="po" viewBox="0 0 420 250"></svg></div>
+    <div class="card"><h2>License deferred revenue roll-forward</h2><div class="d">Closing contract liability by month, $K. Changes with the license treatment.</div><svg id="defer" viewBox="0 0 640 260"></svg></div>
+    <div class="card"><h2>AR aging, 8-Dec-26</h2><div class="d">$K by bucket. Click a bar to apply the $30K receipt against INV-1002.</div><svg id="aging" viewBox="0 0 420 240"></svg><div class="note" id="agingNote"></div></div>
+    <div class="card"><h2>Implementation revenue by resource</h2><div class="d">Approved hours x contract rate. Click a column to sort.</div>
+      <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div></div>
+    <div class="card"><h2>Proposed January journal entries</h2><div class="d">Update with the toggles above.</div>
+      <div class="tablewrap"><table id="je"><thead><tr><th>Entry</th><th>Debit</th><th>Credit</th><th class="n">$K</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="card full"><h2>Open items and controls</h2><div class="d">What has to be cleared before the numbers are final.</div>
+      <div class="tablewrap"><table id="risks"><thead><tr><th>Item</th><th>Status</th><th>Action</th><th>Owner</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+</main>
+<footer>Illustrative work sample by Controllers, Assemble. Built as a lightweight stand-in for a Power BI month-end close page; the same logic would sit behind an Excel or SAP revenue workpaper.</footer>
+<div class="tip" id="tip"></div>
+<script>
+const D={res:[["Functional Consultant A",320,150],["Technical Consultant B",280,160],["Project Manager C",120,200],["Architect D",80,250]],
+ cost:90,pendExp:20,lic:300,msa:[["Implementation",900,900],["License",300,300],["Maintenance",300,250]],
+ ar:[["INV-1001","1-Nov-26","16-Dec-26",50],["INV-1002","15-Oct-26","29-Nov-26",30],["INV-1003","1-Sep-26","16-Oct-26",20],["INV-1004","1-Aug-26","15-Sep-26",10]],
+ asof:new Date(2026,11,8)};
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const k=v=>"$"+(Math.round(v*10)/10).toLocaleString("en-US",{maximumFractionDigits:1})+"K",pct=v=>(v*100).toFixed(1)+"%";
+let S={lic:"rta",exp:"out",acc:"pend",paid:false},sortKey=3,sortDir=-1;
+try{const t=localStorage.getItem("rrd-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}
+$("#theme").onclick=()=>{const dark=getComputedStyle(document.documentElement).colorScheme==="dark";const t=dark?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("rrd-theme",t);}catch(e){}render();};
+const bindToggle=(id,key)=>$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{S[key]=b.dataset.v;render();});
+bindToggle("#tLic","lic");bindToggle("#tExp","exp");bindToggle("#tAcc","acc");
+$("#reset").onclick=()=>{S={lic:"rta",exp:"out",acc:"pend",paid:false};render();};
+const el=(tag,at,p)=>{const e=document.createElementNS(NS,tag);for(const a in at)e.setAttribute(a,at[a]);if(p)p.appendChild(e);return e;};
+const tip=$("#tip");function showTip(ev,h){tip.innerHTML=h;tip.style.display="block";const w=tip.offsetWidth;tip.style.left=Math.min(ev.clientX+14,innerWidth-w-8)+"px";tip.style.top=(ev.clientY+14)+"px";}
+const hideTip=()=>tip.style.display="none";const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));return Math.ceil(v/p*2)/2*p;}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function calc(){const impl=sum(D.res.map(r=>r[1]*r[2]))/1000;const licRev=S.lic==="rta"?D.lic/12:D.lic;const rev=impl+licRev;
+ const cost=D.cost+(S.exp==="accr"?D.pendExp:0);const deferred=S.lic==="rta"?D.lic-licRev:0;
+ const openAR=sum(D.ar.map(a=>a[3]))-(S.paid?30:0);return {impl,licRev,rev,cost,gp:rev-cost,gm:(rev-cost)/rev,deferred,openAR};}
+function setToggles(){[["#tLic","lic"],["#tExp","exp"],["#tAcc","acc"]].forEach(([id,key])=>$(id).querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===S[key])));}
+function kpis(c){const K=[["Recognized revenue",k(c.rev),"Implementation "+k(c.impl)+" \u00b7 License "+k(c.licRev)],
+ ["Gross margin",pct(c.gm),"Gross profit "+k(c.gp)+" on cost "+k(c.cost)],
+ ["Closing deferred revenue",k(c.deferred),S.lic==="rta"?"Contract liability, released 1/12 a month":"Nothing deferred at point in time"],
+ [S.acc==="pend"?"Contract asset (unbilled)":"Unbilled receivable",k(c.impl),S.acc==="pend"?"Right to bill is conditional on acceptance":"Right to bill is unconditional"],
+ ["PO coverage",pct(1450/1500),"$1,450K approved of $1,500K MSA"],["Open AR",k(c.openAR),S.paid?"After $30K receipt cleared":"Before the $30K receipt"]];
+ $("#kpis").innerHTML=K.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join("");}
+function streams(c){const s=$("#streams");s.innerHTML="";const W=640,m={l:150,r:70,t:6};
+ const V=[["Implementation (T&M)",c.impl,"800 approved hours x contract rates. Pending $20K expenses excluded from revenue."],
+  ["License",c.licRev,S.lic==="rta"?"$300K invoiced upfront, released $25K a month over 12 months":"Right-to-use: recognized in full when access is available"],
+  ["Maintenance",0,"Starts 1-Jul-26, so no January revenue"],["Additional CO work",0,"Change order unsigned: no billing or revenue yet"]];
+ const max=niceMax(Math.max(...V.map(v=>v[1]))),bh=34,gap=16;
+ V.forEach(([n,v,why],i)=>{const y=m.t+i*(bh+gap),w=v/max*(W-m.l-m.r);el("text",{x:m.l-8,y:y+bh/2+4,"text-anchor":"end"},s).textContent=n;
+  el("rect",{x:m.l,y,width:Math.max(w,2),height:bh,rx:4,fill:i===1?css("--s2"):css("--s1"),opacity:v?1:.35},s);
+  el("text",{x:m.l+Math.max(w,2)+6,y:y+bh/2+4},s).textContent=k(v);
+  const h=el("rect",{x:0,y:y-gap/2,width:W,height:bh+gap,fill:"transparent"},s);
+  h.addEventListener("mousemove",ev=>showTip(ev,`<b>${n}</b><br>${k(v)}<br>${why}`));h.addEventListener("mouseleave",hideTip);});}
+function po(){const s=$("#po");s.innerHTML="";const W=420,H=250,m={l:44,r:8,t:10,b:28},max=1000,gw=(W-m.l-m.r)/3,bw=34;
+ const y=v=>H-m.b-v/max*(H-m.t-m.b);
+ for(let i=0;i<=4;i++){const v=max*i/4;el("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:css("--grid")},s);el("text",{x:m.l-6,y:y(v)+4,"text-anchor":"end"},s).textContent=v;}
+ D.msa.forEach(([n,a,b],i)=>{const x0=m.l+i*gw+gw/2;[[a,"--plan",-bw-2],[b,"--s1",2]].forEach(([v,c,dx],j)=>{
+  const r=el("rect",{x:x0+dx,y:y(v),width:bw,height:y(0)-y(v),rx:3,fill:css(c)},s);
+  r.addEventListener("mousemove",ev=>showTip(ev,`<b>${n}</b><br>${j?"Approved PO":"MSA value"} ${k(v)}${a!==b?"<br>Gap "+k(a-b)+": change order not signed":""}`));r.addEventListener("mouseleave",hideTip);});
+  el("text",{x:x0,y:H-8,"text-anchor":"middle"},s).textContent=n;if(a!==b)el("text",{x:x0+bw/2+2,y:y(b)-6,"text-anchor":"middle",fill:css("--crit"),"font-weight":700},s).textContent="-$50K";});}
+function defer(){const s=$("#defer");s.innerHTML="";const W=640,H=260,m={l:48,r:12,t:10,b:26};
+ const mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];const v=mo.map((_,i)=>S.lic==="rta"?300-25*(i+1):0);
+ const max=300,x=i=>m.l+i*(W-m.l-m.r)/12+((W-m.l-m.r)/12-26)/2,y=val=>H-m.b-val/max*(H-m.t-m.b);
+ for(let i=0;i<=3;i++){const val=max*i/3;el("line",{x1:m.l,x2:W-m.r,y1:y(val),y2:y(val),stroke:css("--grid")},s);el("text",{x:m.l-6,y:y(val)+4,"text-anchor":"end"},s).textContent="$"+val+"K";}
+ v.forEach((val,i)=>{const r=el("rect",{x:x(i),y:y(val),width:26,height:Math.max(y(0)-y(val),0),rx:3,fill:css(i===0?"--s2":"--s1"),opacity:i===0?1:.75},s);
+  el("text",{x:x(i)+13,y:H-8,"text-anchor":"middle"},s).textContent=mo[i];
+  const h=el("rect",{x:x(i)-4,y:m.t,width:34,height:H-m.t-m.b,fill:"transparent"},s);
+  h.addEventListener("mousemove",ev=>showTip(ev,`<b>${mo[i]}-26</b><br>Closing deferred ${k(val)}<br>Released this month ${k(S.lic==="rta"?25:(i===0?300:0))}`));h.addEventListener("mouseleave",hideTip);});
+ if(S.lic!=="rta")el("text",{x:W/2,y:H/2,"text-anchor":"middle","font-size":13},s).textContent="Right-to-use: $300K recognized in January, nothing deferred";}
+function aging(){const s=$("#aging");s.innerHTML="";const W=420,H=240,m={l:40,r:8,t:16,b:40};
+ const days=d=>Math.round((D.asof-new Date(d))/864e5);const B=[["Not yet due",0],["1-30",0],["31-60",0],["61-90",0]];const inv=[[],[],[],[]];
+ D.ar.forEach(([id,,due,amt])=>{if(S.paid&&id==="INV-1002")return;const od=days(due);const b=od<=0?0:od<=30?1:od<=60?2:3;B[b][1]+=amt;inv[b].push(id+" "+(od>0?od+" days overdue":"due "+due));});
+ const max=60,bw=60,gw=(W-m.l-m.r)/4,y=v=>H-m.b-v/max*(H-m.t-m.b),cols=["--good","--warn","--s2","--crit"];
+ for(let i=0;i<=3;i++){const v=max*i/3;el("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:css("--grid")},s);el("text",{x:m.l-6,y:y(v)+4,"text-anchor":"end"},s).textContent=v;}
+ B.forEach(([n,v],i)=>{const x0=m.l+i*gw+(gw-bw)/2;const r=el("rect",{x:x0,y:y(v),width:bw,height:y(0)-y(v),rx:3,fill:css(cols[i]),style:"cursor:pointer"},s);
+  el("text",{x:x0+bw/2,y:y(v)-4,"text-anchor":"middle"},s).textContent=v?k(v):"";el("text",{x:x0+bw/2,y:H-22,"text-anchor":"middle"},s).textContent=n;
+  r.addEventListener("mousemove",ev=>showTip(ev,`<b>${n}${i?" days overdue":""}</b><br>${k(v)}<br>${inv[i].join("<br>")||"No invoices"}`));r.addEventListener("mouseleave",hideTip);
+  r.addEventListener("click",()=>{if(i===1||S.paid){S.paid=!S.paid;render();}});});
+ el("text",{x:W/2,y:H-4,"text-anchor":"middle"},s).textContent="Total open "+k(sum(B.map(b=>b[1])));
+ $("#agingNote").innerHTML=S.paid?"Receipt applied: Dr Bank $30K / Cr AR $30K, INV-1002 cleared. Click again to undo.":"Click the 1-30 bar to post the $30K receipt against INV-1002.";}
+function table(){const head=["Resource","Hours","Rate","Revenue"];const rows=D.res.map(r=>[r[0],r[1],r[2],r[1]*r[2]/1000]).sort((a,b)=>(a[sortKey]>b[sortKey]?1:-1)*sortDir);
+ $("#tbl thead").innerHTML="<tr>"+head.map((h,i)=>`<th class="${i?"n":""}" data-i="${i}">${h}${i===sortKey?(sortDir>0?" \u25b2":" \u25bc"):""}</th>`).join("")+"</tr>";
+ $("#tbl tbody").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">$${r[2]}</td><td class="n">${k(r[3])}</td></tr>`).join("")+`<tr><td><b>Total</b></td><td class="n"><b>800</b></td><td></td><td class="n"><b>${k(sum(rows.map(r=>r[3])))}</b></td></tr>`;
+ $("#tbl thead").querySelectorAll("th").forEach(th=>th.onclick=()=>{const i=+th.dataset.i;sortDir=sortKey===i?-sortDir:-1;sortKey=i;table();});}
+function je(c){const J=[["License invoice","Accounts receivable","Contract liability",300],
+ S.lic==="rta"?["License release (1/12)","Contract liability","License revenue",25]:["License revenue (point in time)","Contract liability","License revenue",300],
+ ["Implementation revenue",S.acc==="pend"?"Contract asset":"Unbilled receivable","Implementation revenue",c.impl]];
+ if(S.exp==="accr")J.push(["Expense accrual","Project cost","Accrued liabilities",20]);if(S.paid)J.push(["Cash receipt INV-1002","Bank","Accounts receivable",30]);
+ $("#je tbody").innerHTML=J.map(j=>`<tr><td>${j[0]}</td><td>${j[1]}</td><td>${j[2]}</td><td class="n">${k(j[3])}</td></tr>`).join("");}
+function risks(){const R=[["$50K change order unsigned; work started","Open","Stop billing on that scope; get CO and PO amendment signed (Sales, Legal, Delivery)","Sales + Delivery"],
+ ["Maintenance PO $250K vs $300K contract","Open","Raise PO amendment before July billing","Sales + AR"],
+ ["License type not stated in contract","Open","Confirm right-to-access vs right-to-use with Legal and the product team","Finance + Legal"],
+ ["January acceptance pending",S.acc==="pend"?"Open":"Closed",S.acc==="pend"?"Hold as contract asset; confirm acceptance terms are not substantive":"Reclassify to receivable and invoice","Delivery + PM"],
+ ["$20K expenses not approved",S.exp==="accr"?"Accrued":"Open","Confirm services received and recoverability before accruing or billing","PM + Finance"],
+ ["INV-1004 84 days overdue","Escalate","Client partner call this week; consider credit hold","AR + Client partner"]];
+ $("#risks tbody").innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td><span class="pill">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");}
+function render(){setToggles();const c=calc();kpis(c);streams(c);po();defer();aging();table();je(c);risks();}
+render();
+</script>
+</body>
+</html>
