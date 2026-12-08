@@ -73,6 +73,10 @@ footer .brand{color:var(--white)}
 .tbl tr.tot td{font-weight:700;border-top:2px solid var(--navy)}
 .note{font-size:13px;color:var(--muted);margin-top:14px}
 @media(max-width:860px){.sample{grid-template-columns:1fr}}
+.scard{text-decoration:none;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.scard:hover{border-color:var(--steel);transform:translateY(-2px)}
+.scard .more{margin-top:auto;padding-top:14px;color:var(--steel);font-weight:700;font-size:14px}
+.scard.cta{background:var(--navy);border-color:var(--navy)}.scard.cta h3{color:#fff}.scard.cta p{color:#C9D6E3}
 @media(max-width:860px){nav ul{display:none}.g3,.g2,.about,.contact{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero .dial{display:none}}
 </style>
 </head>
@@ -81,7 +85,7 @@ footer .brand{color:var(--white)}
 <a class="brand" href="#top" aria-label="Controllers, Assemble home">
 <svg viewBox="390 40 220 220" aria-hidden="true"><path d="M408.9,137.2 A92,92 0 0 1 487.2,58.9" stroke="#0F2A44" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M512.8,58.9 A92,92 0 0 1 591.1,137.2" stroke="#3E6E9E" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M591.1,162.8 A92,92 0 0 1 512.8,241.1" stroke="#0F2A44" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M487.2,241.1 A92,92 0 0 1 408.9,162.8" stroke="#3E6E9E" stroke-width="22" fill="none" stroke-linecap="round"/><line x1="500" y1="150" x2="552" y2="98" stroke="#F2A541" stroke-width="12" stroke-linecap="round"/><circle cx="500" cy="150" r="13" fill="#0F2A44"/></svg>
 CONTROLLERS, ASSEMBLE</a>
-<nav><ul><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#cases">Case studies</a></li><li><a href="#team">Team</a></li><li><a href="#sample">Sample work</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<nav><ul><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#cases">Case studies</a></li><li><a href="#team">Team</a></li><li><a href="samples.html">Samples</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 <a class="btn" href="#contact">Talk to us</a>
 </div></header>
 
@@ -168,39 +172,15 @@ CONTROLLERS, ASSEMBLE</a>
 
 <section id="sample"><div class="wrap">
 <p class="eyebrow">Sample work</p>
-<h2>Month-end revenue recognition, worked through</h2>
-<p class="lead">An illustrative walkthrough on a fictional client: an SAP S/4HANA implementation with a $1.5M contract covering implementation, a 12-month license and maintenance. It shows how we take a month from timesheets to revenue, deferred revenue, margin and AR. All names and figures are fictional.</p>
-<div class="sample">
-<div class="card"><h3>1. Implementation revenue (T&amp;M, January)</h3>
-<table class="tbl"><tr><th>Resource</th><th class="n">Hours</th><th class="n">Rate</th><th class="n">Revenue</th></tr>
-<tr><td>Functional consultant</td><td class="n">320</td><td class="n">$150</td><td class="n">$48,000</td></tr>
-<tr><td>Technical consultant</td><td class="n">280</td><td class="n">$160</td><td class="n">$44,800</td></tr>
-<tr><td>Project manager</td><td class="n">120</td><td class="n">$200</td><td class="n">$24,000</td></tr>
-<tr><td>Architect</td><td class="n">80</td><td class="n">$250</td><td class="n">$20,000</td></tr>
-<tr class="tot"><td>Total</td><td class="n">800</td><td></td><td class="n">$136,800</td></tr></table>
-<p class="note">$20,000 of expenses submitted but not approved are left out of revenue until approval and recoverability are confirmed. Because client acceptance is pending, the amount is held as a contract asset (unbilled), not a receivable.</p></div>
-<div class="card"><h3>2. License and deferred revenue</h3>
-<table class="tbl"><tr><th>Particulars</th><th class="n">Amount</th></tr>
-<tr><td>Upfront license invoice (Jan 5)</td><td class="n">$300,000</td></tr>
-<tr><td>January release (1/12, right-to-access)</td><td class="n">($25,000)</td></tr>
-<tr class="tot"><td>Closing deferred revenue</td><td class="n">$275,000</td></tr></table>
-<p class="note">The straight-line release only applies once the contract confirms a right-to-access subscription. A right-to-use license would be recognized at a point in time. Maintenance starts July 1, so nothing is recognized in January.</p></div>
-<div class="card"><h3>3. January profitability</h3>
-<table class="tbl"><tr><th>Particulars</th><th class="n">Amount</th></tr>
-<tr><td>Recognized revenue ($136,800 + $25,000)</td><td class="n">$161,800</td></tr>
-<tr><td>Actual project cost</td><td class="n">($90,000)</td></tr>
-<tr class="tot"><td>Gross profit</td><td class="n">$71,800</td></tr>
-<tr><td>Gross margin</td><td class="n">44.4%</td></tr></table>
-<p class="note">Pending expenses are assessed for an accrual only where services were received and an obligation exists.</p></div>
-<div class="card"><h3>4. Commercial control and AR</h3>
-<p>The contract is $1.5M but approved POs total $1.45M, and delivery had started $50K of extra scope on a verbal OK. We flag it, hold billing and revenue on that scope until the change order and PO are signed, and bring Sales, Legal, Delivery and AR in to close the gap.</p>
-<table class="tbl" style="margin-top:12px"><tr><th>AR aging</th><th class="n">Amount</th></tr>
-<tr><td>Not yet due</td><td class="n">$50,000</td></tr>
-<tr><td>1–30 days overdue</td><td class="n">$30,000</td></tr>
-<tr><td>31–60 days overdue</td><td class="n">$20,000</td></tr>
-<tr><td>61–90 days overdue</td><td class="n">$10,000</td></tr>
-<tr class="tot"><td>Total open AR</td><td class="n">$110,000</td></tr></table>
-<p class="note">After the $30,000 receipt is applied and cleared against its invoice, open AR is $80,000.</p></div>
+<h2>See how we work</h2>
+<p class="lead">Dashboards, Excel models, process fixes and SOPs from our team. All samples use fictional mock data, built to show methods and tools. Nothing comes from any employer or client.</p>
+<div class="grid g3 samplecards">
+<a class="card scard" href="samples.html#dashboards"><div class="ico">▦</div><h3>Dashboards &amp; reviews</h3><p>An interactive portfolio dashboard with filters and drill-down, plus a monthly leadership review deck covering revenue, margin and project health.</p><span class="more">2 samples →</span></a>
+<a class="card scard" href="samples.html#excel"><div class="ico">⊞</div><h3>Excel models &amp; trackers</h3><p>Budget vs actuals with EAC and CPI, pre-invoice reconciliation, license amortization and renewals, and a budget intake and utilization simulator.</p><span class="more">4 samples →</span></a>
+<a class="card scard" href="samples.html#process"><div class="ico">↻</div><h3>Process optimisation</h3><p>Six before-and-after case studies, from a 15-day invoice cycle cut to 3–5 days to billing realization lifted from 82% to 95%+, plus an acquisition integration playbook.</p><span class="more">2 samples →</span></a>
+<a class="card scard" href="samples.html#sops"><div class="ico">☰</div><h3>SOPs &amp; playbooks</h3><p>Month-end billing, milestone acceptance and change control, and PO and contract renewal, each with swimlanes, RACI and KPIs.</p><span class="more">3 samples →</span></a>
+<a class="card scard" href="samples.html#worked"><div class="ico">∑</div><h3>Revenue recognition, worked</h3><p>One month on a fictional SAP implementation, from T&amp;M revenue through deferred license revenue, margin, the PO gap and AR aging.</p><span class="more">1 walkthrough →</span></a>
+<a class="card scard cta" href="samples.html"><h3>All samples</h3><p>Browse the full library, open the live dashboard and download the PDFs.</p><span class="btn" style="margin-top:14px">View samples</span></a>
 </div>
 </div></section>
 
