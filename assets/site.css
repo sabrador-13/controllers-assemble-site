@@ -1,0 +1,50 @@
+/* Design refresh: principles from the design-review skill (simplicity, craft, flexibility, accessibility).
+   Loaded after each page's inline styles, so deleting this file and its <link> reverts the change. */
+:root{--ink2:#3F4F61;--steel-soft:#9DB8D6;--surface:#fff;--radius:18px}
+body{font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+section{padding:112px 0}
+.cat{padding:88px 0}
+h2{font-weight:700;letter-spacing:-.022em;line-height:1.12}
+.hero h1{font-weight:700;letter-spacing:-.028em;line-height:1.06}
+.lead{font-size:19px;line-height:1.55}
+/* One accent, spent once: amber only on the primary action and the dial needle */
+.kicker{color:var(--steel-soft)}
+.about li:before{background:var(--steel)}
+.case{border-left:0}
+.cs-metric div{border-left-color:var(--steel-soft)}
+.steps li:before{background:var(--steel)}
+/* Quieter cards: no borders, soft depth, larger radius */
+.card{border:1px solid rgba(15,42,68,.06);border-radius:var(--radius);box-shadow:0 1px 2px rgba(15,42,68,.04),0 8px 24px rgba(15,42,68,.06)}
+.alt .card,.alt.card{background:#fff}
+.placeholder{box-shadow:none}
+.fig a{border-radius:14px;border-color:rgba(15,42,68,.08)}
+.btn{border-radius:980px;padding:12px 24px;font-weight:600}
+.btn.ghost{border-width:1.5px}
+/* Numbered markers removed where the content is not a sequence */
+#services .ico,.samplecards .ico{display:none}
+/* Stats: proof, not decoration */
+.stats{border-top-color:rgba(255,255,255,.12)}
+.stat b{font-weight:700;letter-spacing:-.02em}
+/* Header: hairline, lighter weight */
+header{border-bottom:1px solid rgba(15,42,68,.08);background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+nav ul{gap:30px;font-size:14px}
+/* Keyboard focus, visible everywhere */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--steel);outline-offset:3px;border-radius:6px}
+input,textarea,select{border-radius:12px;border-color:#C5CFDA}
+/* Motion only when people allow it */
+.scard{transition:none}
+@media (prefers-reduced-motion:no-preference){.scard{transition:transform .2s ease,box-shadow .2s ease}.scard:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(15,42,68,.05),0 16px 36px rgba(15,42,68,.10)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scard:hover{transform:none}}
+.scard:hover{border-color:rgba(62,110,158,.35)}
+/* Mobile: keep every section reachable (the menu used to disappear below 860px) */
+@media (max-width:860px){
+  .nav{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:4px;row-gap:6px}
+  nav{order:3;width:100%}
+  nav ul{display:flex!important;overflow-x:auto;gap:22px;padding:6px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav ul::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;padding:6px 0;display:inline-block}
+  .nav .btn{padding:8px 14px;font-size:14px;white-space:nowrap}
+  .brand{font-size:12px;letter-spacing:.05em;gap:8px}.brand svg{width:32px;height:32px}
+  section{padding:72px 0}.cat{padding:56px 0}
+  .hero{padding:72px 0 64px}
+}
