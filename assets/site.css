@@ -117,3 +117,20 @@ input,textarea,select{border-radius:10px}
 .pfx figure.fig{transition:transform .3s var(--ease)}
 .pfx figure.fig img{transition:transform .3s var(--ease)}
 .pfx figure.fig.is-live img{transform:scale(1.03)}
+
+/* ---- Logo v2 (Quarters hold the delta), 2026-12-08 ----
+   Header uses horizontal-colour, footer (navy) uses horizontal-reversed.
+   Brand rule: steel blue is for charts only, so labels and links move to navy and charcoal. */
+.brand{gap:0}
+.brand img{display:block;height:64px;width:auto}
+footer .flogo{display:block;height:64px;width:auto}
+@media (max-width:860px){.brand img{height:56px}}
+.eyebrow,.item .fmt,.person .role{color:#4A5868}
+.item .fmt{background:#EEF1F4}
+.scard .more,.links a,.nextcs a{color:var(--navy)}
+.links a:hover,.scard:hover{border-color:rgba(15,42,68,.35)}
+.case .num{color:var(--navy)}
+.about li:before,.steps li:before{background:var(--navy)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline-color:var(--navy)}
+.pfx .card::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(15,42,68,.06),transparent 60%)}
+.pfx .scard.cta::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(242,165,65,.16),transparent 60%)}
