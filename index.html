@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Controllers, Assemble | Project & Finance Controlling, Hyderabad</title>
-<meta name="description" content="Experienced controllers when you need them: project budgeting, cost control, FP&A, forecasting and training. Hyderabad, India.">
+<meta name="description" content="Experienced controllers when you need them: project cost control and budgeting, forecasting (EAC, cash), variance analysis and reporting, change control and training. Hyderabad, India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -59,6 +59,8 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;font-weight:800;letter-spac
 .avatar{flex:0 0 88px;height:88px;border-radius:50%;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px}
 .person .role{color:var(--steel);font-weight:600;font-size:15px;margin-bottom:10px}
 .person ul{margin:10px 0 0 18px;color:var(--muted);font-size:15px}
+.team3 .person{flex-direction:column;gap:16px}.team3 .avatar{flex:0 0 64px;width:64px;height:64px;font-size:22px}
+@media(max-width:1060px){.team3{grid-template-columns:1fr}.team3 .person{flex-direction:row}}
 .creds{font-size:14px;color:var(--muted);margin-top:12px}
 .quote{font-size:18px;color:var(--muted);font-style:italic}
 .placeholder{border:2px dashed var(--line);background:transparent;text-align:center;padding:40px}
@@ -80,6 +82,7 @@ footer .brand{color:var(--white)}
 .scard{text-decoration:none;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
 .scard:hover{border-color:var(--steel);transform:translateY(-2px)}
 .scard .more{margin-top:auto;padding-top:14px;color:var(--steel);font-weight:700;font-size:14px}
+.scard.addon{border-style:dashed;background:#FBFCFD}.scard .tag{font-size:12px;font-weight:700;color:var(--steel);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
 .scard.cta{background:var(--navy);border-color:var(--navy)}.scard.cta h3{color:#fff}.scard.cta p{color:#C9D6E3}
 @media(max-width:1060px){.g4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:860px){nav ul{display:none}.g4,.g3,.g2,.about,.contact{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero .dial{display:none}}
@@ -97,7 +100,7 @@ footer .brand{color:var(--white)}
 <section class="hero"><div class="wrap">
 <p class="kicker">Project &amp; finance controlling · Hyderabad, India</p>
 <h1>Experienced controllers when you need them</h1>
-<p class="sub">Budgeting, cost control, FP&amp;A and training, on a contract basis. We plan, track and forecast your project finances, and teach your team to run them.</p>
+<p class="sub">Budgeting, cost control, forecasting and reporting, on a contract basis. We plan, track and forecast your project finances, and teach your team to run them.</p>
 <div class="ctas"><a class="btn" href="#contact">Talk to us</a><a class="btn ghost" href="#services">See our services</a></div>
 <div class="stats">
 <div class="stat"><b>13+</b><span>years of combined experience</span></div>
@@ -112,13 +115,13 @@ footer .brand{color:var(--white)}
 <h2>What we take off your plate</h2>
 <p class="lead">Pick one service or combine several. Every engagement is scoped to your projects and ends with processes your team can run without us.</p>
 <div class="grid g4">
-<a class="card scard" href="services/project-budgeting.html"><div class="ico">01</div><h3>Project budgeting and budget tracking</h3><p>Realistic project budgets, then budget vs actuals every month, so overruns show up early.</p><span class="more">How we work →</span></a>
-<a class="card scard" href="services/project-financials.html"><div class="ico">02</div><h3>Project financials tracking</h3><p>Hours, costs, billing, margins and change orders tracked per project, with reporting your PMs and leadership can use.</p><span class="more">How we work →</span></a>
-<a class="card scard" href="services/fpa.html"><div class="ico">03</div><h3>FP&amp;A</h3><p>Financial planning and analysis: variance analysis, margin and profitability reviews, and management reporting.</p><span class="more">How we work →</span></a>
-<a class="card scard" href="services/forecasting.html"><div class="ico">04</div><h3>Forecasting</h3><p>Monthly revenue and cost forecasts and estimates at completion, with risks flagged before month-end.</p><span class="more">How we work →</span></a>
-<a class="card scard" href="services/cost-control.html"><div class="ico">05</div><h3>Cost control and cost reporting</h3><p>Spend, resource mix and subcontractor costs monitored, with variance drivers explained in plain terms.</p><span class="more">How we work →</span></a>
+<a class="card scard" href="services/cost-control.html"><div class="ico">01</div><h3>Cost control and budgeting</h3><p>Budgets built from the resource plan, then budget vs actuals and cost reports every month, so overruns show up early.</p><span class="more">How we work →</span></a>
+<a class="card scard" href="services/forecasting.html"><div class="ico">02</div><h3>Forecasting: EAC, cash and cost to complete</h3><p>Monthly estimates at completion, cost to complete and cash timing for every project, with risks flagged before month-end.</p><span class="more">How we work →</span></a>
+<a class="card scard" href="services/reporting.html"><div class="ico">03</div><h3>Variance analysis and management reporting</h3><p>Monthly packs, dashboards and KPIs that explain why the numbers moved, with an owner and an action for each variance.</p><span class="more">How we work →</span></a>
+<a class="card scard" href="services/project-financials.html"><div class="ico">04</div><h3>Project financials and change control</h3><p>Hours, costs, billing and margin per project. Change orders priced, approved and carried through to the invoice.</p><span class="more">How we work →</span></a>
+<a class="card scard" href="services/controls-setup.html"><div class="ico">05</div><h3>Controls setup: procedures, templates and trackers</h3><p>The month-end routine, approvals and checks your team follows, with Excel and Power BI tools built to run it.</p><span class="more">How we work →</span></a>
 <a class="card scard" href="services/team-training.html"><div class="ico">06</div><h3>In-house team training</h3><p>We train your project managers, analysts and new controllers on the financial processes they own.</p><span class="more">How we work →</span></a>
-<a class="card scard" href="services/templates-trackers.html"><div class="ico">07</div><h3>Custom templates and trackers</h3><p>Budget, forecast and project tracking templates in Excel or Power BI, built around how your team already works.</p><span class="more">How we work →</span></a>
+<a class="card scard addon" href="#contact"><div class="ico">+</div><p class="tag">Add-on</p><h3>Document control</h3><p>Document registers, revision tracking and filing rules for project and contract documents, set up alongside your cost controls.</p><span class="more">Ask us →</span></a>
 <a class="card scard cta" href="#contact"><div class="hl" data-hairline="query" aria-label="A question mark that turns toward the pointer"></div><h3>Not sure where to start?</h3><p>Book a short discovery call. We will look at where your project finances need attention and suggest the right mix of services.</p><span class="btn" style="margin-top:14px">Book a call</span></a>
 
 </div>
@@ -132,7 +135,7 @@ footer .brand{color:var(--white)}
 <ul>
 <li>Our fixes become your team’s standard process</li>
 <li>We train your people, so the discipline stays after we leave</li>
-<li>Hands-on with SAP S/4HANA (PS, FICO, SD), Power BI and advanced Excel</li>
+<li>Hands-on with SAP S/4HANA (PS, FICO, SD), MS Project, Power BI and advanced Excel</li>
 </ul>
 </div>
 <div>
@@ -159,7 +162,7 @@ footer .brand{color:var(--white)}
 <p class="eyebrow">Team</p>
 <h2>The controllers you'll work with</h2>
 <p class="lead">More team profiles are coming soon.</p>
-<div class="grid g2">
+<div class="grid g3 team3">
 <div class="card person"><div class="avatar">SS</div><div>
 <h3>Samyak Shrivastava</h3><p class="role">Partner · Project controls &amp; PMO</p>
 <p>5+ years managing the cost, schedule, risk and commercial side of SAP implementation and telecom programs. Controls a ~$55M annual portfolio of 15 concurrent projects for Fortune 500 aerospace &amp; defense clients.</p>
@@ -171,6 +174,12 @@ footer .brand{color:var(--white)}
 <p>7.5+ years in project financials, forecasting, budgeting, revenue recognition and billing. Has managed $80M+ annual billing portfolios, with forecast accuracy up to 98% on project revenue and margin.</p>
 <ul><li>Forecasting and planning for 50+ SAP implementation, support and product projects</li><li>Led and mentored a team of five financial operations analysts</li><li>Customer profitability, margin and order backlog reporting</li></ul>
 <p class="creds">MBA · PGDM, Financial Management · B.Com</p>
+</div></div>
+<div class="card person"><div class="avatar">PJ</div><div>
+<h3>Prabhakar Jayaraman</h3><p class="role">Partner · Project Controls &amp; SAP PMO</p>
+<p>7+ years in project controlling, financial operations and PMO governance across enterprise IT and SAP environments. Managed 20–30 contracts and billing portfolios valued at approximately $60M–$80M, with expertise in financial forecasting, revenue tracking and contract governance.</p>
+<ul><li>Managed 20–30 contracts, including SOW management, amendments and financial tracking.</li><li>Handled billing portfolios of approximately $60M–$80M, covering billing coordination and revenue assurance.</li><li>Experienced in project budgeting, forecasting, WBS management, financial reporting and SAP project coordination.</li></ul>
+<p class="creds">B.E. · RVS College of Engineering and Technology</p>
 </div></div>
 </div>
 </div></section>
@@ -211,7 +220,7 @@ footer .brand{color:var(--white)}
 <label>Work email<input type="email" name="email" required></label>
 <label>Company<input name="company"></label>
 <label>What do you need help with?
-<select name="service"><option>Project budgeting and budget tracking</option><option>Project financials tracking</option><option>FP&amp;A</option><option>Forecasting</option><option>Cost control and cost reporting</option><option>In-house team training</option><option>Custom templates and trackers</option><option>Not sure yet</option></select></label>
+<select name="service"><option>Cost control and budgeting</option><option>Forecasting: EAC, cash and cost to complete</option><option>Variance analysis and management reporting</option><option>Project financials and change control</option><option>Controls setup: procedures, templates and trackers</option><option>In-house team training</option><option>Document control</option><option>Not sure yet</option></select></label>
 <label>Message<textarea name="message"></textarea></label>
 <button class="btn" type="submit">Send message</button>
 </form>
