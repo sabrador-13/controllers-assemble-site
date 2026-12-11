@@ -103,6 +103,8 @@ footer .brand{color:var(--white)}
 @media(max-width:860px){.cs{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/motion.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("mo");setTimeout(function(){if(!window.__mo)document.documentElement.classList.remove("mo")},3000)}</script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -120,6 +122,7 @@ footer .brand{color:var(--white)}
 </div></section>
 <section><div class="wrap cs">
 <div>
+<div class="mdash" data-mdash="setup"></div>
 <h2>The challenge</h2><p>Creating a project meant one long form with approvals in sequence, so setup took about two business days and teams could not book time from day one. The redesign had been discussed for a long time without anyone taking it on.</p>
 <h2>How we achieved it</h2><ol><li>Volunteered to own the redesign.</li><li>Worked with the system’s development team to split the form into two parts: what is needed to start, and what can follow later.</li><li>Delivered it in about two months.</li></ol>
 <h2>What went into it</h2><p>Mapping the existing form and approvals, agreeing with the development team which fields were truly needed up front, and testing the two-part flow with project managers.</p>
@@ -140,5 +143,6 @@ footer .brand{color:var(--white)}
 <span>Experienced controllers when you need them · Hyderabad, India</span>
 </div></footer>
 <script src="../assets/pointer.js" defer></script>
+<script src="../assets/motion.js" defer></script>
 </body>
 </html>

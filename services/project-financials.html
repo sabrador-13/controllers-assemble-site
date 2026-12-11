@@ -110,6 +110,8 @@ footer .brand{color:var(--white)}
 @media(max-width:860px){.cadence{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/motion.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("mo");setTimeout(function(){if(!window.__mo)document.documentElement.classList.remove("mo")},3000)}</script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -127,6 +129,7 @@ footer .brand{color:var(--white)}
 </div></section>
 <section><div class="wrap cs">
 <div>
+<div class="mdash" data-mdash="billing"></div>
 <h2>Problems we solve</h2><ul><li>Project margin only known after the project ends</li><li>Hours, costs and billing tracked in different spreadsheets that never agree</li><li>Change orders agreed but never billed</li></ul>
 <h2>How we understand your problem</h2><ul><li><b>Discovery call.</b> A short working session on your projects, where the numbers come from today, and what is going wrong.</li><li><b>Review your data.</b> A sample of your budgets, timesheets, invoices, contracts or reports, so we start from your own numbers.</li><li>We map every source of project data: time entry, SAP or ERP, billing, contracts and change orders.</li><li>We find the gaps between them, such as unbilled hours, wrong rates or unloaded change orders.</li></ul>
 <h2>How we work with you</h2><ol class="steps"><li><b>Discovery.</b> We understand the problem and agree what success looks like.</li><li><b>Proposal.</b> A short written scope: what we will deliver, by when, and who we need from your side.</li><li><b>Build and run.</b> We build the tools and run the process alongside your team, with regular check-ins.</li><li><b>Hand over.</b> SOPs, training and a hand-over so your team can run it without us. Ongoing support if you want it.</li></ol>
@@ -155,5 +158,6 @@ footer .brand{color:var(--white)}
 <span>Experienced controllers when you need them · Hyderabad, India</span>
 </div></footer>
 <script src="../assets/pointer.js" defer></script>
+<script src="../assets/motion.js" defer></script>
 </body>
 </html>

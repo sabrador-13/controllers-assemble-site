@@ -103,6 +103,8 @@ footer .brand{color:var(--white)}
 @media(max-width:860px){.cs{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/motion.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("mo");setTimeout(function(){if(!window.__mo)document.documentElement.classList.remove("mo")},3000)}</script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -120,6 +122,7 @@ footer .brand{color:var(--white)}
 </div></section>
 <section><div class="wrap cs">
 <div>
+<div class="mdash" data-mdash="productcost"></div>
 <h2>The challenge</h2><p>The product team’s budget of about $8.5M a year sat outside services scope. It had no controller, no dashboard and no hours tracking, and subcontractors billed on separate timesheets, which left room for double-billing.</p>
 <h2>How we achieved it</h2><ol><li>Volunteered to the CFO to take on product team cost control beyond the services remit.</li><li>Built a cost dashboard and hours tracking for the product team.</li><li>Monitored subcontractor invoices for double-billing against tracked hours.</li><li>Flagged the drivers of variance every month, with advisory-only authority.</li></ol>
 <h2>What went into it</h2><p>A dashboard and hours tracker built from scratch, monthly variance reviews, and influence without direct authority: the role was advisory, so results came from clear numbers and regular conversations with the budget owners.</p>
@@ -140,5 +143,6 @@ footer .brand{color:var(--white)}
 <span>Experienced controllers when you need them · Hyderabad, India</span>
 </div></footer>
 <script src="../assets/pointer.js" defer></script>
+<script src="../assets/motion.js" defer></script>
 </body>
 </html>

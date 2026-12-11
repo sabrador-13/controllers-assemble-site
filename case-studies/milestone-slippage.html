@@ -103,6 +103,8 @@ footer .brand{color:var(--white)}
 @media(max-width:860px){.cs{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/motion.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("mo");setTimeout(function(){if(!window.__mo)document.documentElement.classList.remove("mo")},3000)}</script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -120,6 +122,7 @@ footer .brand{color:var(--white)}
 </div></section>
 <section><div class="wrap cs">
 <div>
+<div class="mdash" data-mdash="milestones"></div>
 <h2>The challenge</h2><p>A milestone project worth about $6M slipped repeatedly. Revenue was being forecast for milestones the client was not ready to accept, so the forecast moved late and leadership found out only after month-end.</p>
 <h2>How we achieved it</h2><ol><li>Introduced a pre-invoice milestone acceptance check two weeks ahead of each milestone, with the client partner and the project manager.</li><li>Tagged every milestone in the forecast as firm, at risk or slipping, so leadership could see the risk separately.</li><li>Re-dated slipping milestones in the forecast before month-end.</li><li>Checked for scope, value or date changes before invoicing and raised change orders for client signature where needed.</li><li>Flagged contracts within 10% of value or 60 days of end date to delivery heads and PMs every month, and tracked change orders through to SAP so invoicing was never blocked.</li></ol>
 <h2>What went into it</h2><p>A weekly milestone watchlist, a short acceptance call two weeks out, a risk-flagged forecast, and close work with the SAP billing team to update contracts, WBS and billing plans quickly. It was written up as an SOP for milestone acceptance and change control.</p>
@@ -140,5 +143,6 @@ footer .brand{color:var(--white)}
 <span>Experienced controllers when you need them · Hyderabad, India</span>
 </div></footer>
 <script src="../assets/pointer.js" defer></script>
+<script src="../assets/motion.js" defer></script>
 </body>
 </html>

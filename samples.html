@@ -94,6 +94,8 @@ footer .brand{color:var(--white)}
 @media(max-width:860px){.item{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/motion.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("mo");setTimeout(function(){if(!window.__mo)document.documentElement.classList.remove("mo")},3000)}</script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -152,5 +154,6 @@ footer .brand{color:var(--white)}
 <span>Experienced controllers when you need them · Hyderabad, India</span>
 </div></footer>
 <script src="assets/pointer.js" defer></script>
+<script src="assets/motion.js" defer></script>
 </body>
 </html>

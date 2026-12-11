@@ -103,6 +103,8 @@ footer .brand{color:var(--white)}
 @media(max-width:860px){.cs{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/motion.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("mo");setTimeout(function(){if(!window.__mo)document.documentElement.classList.remove("mo")},3000)}</script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -120,6 +122,7 @@ footer .brand{color:var(--white)}
 </div></section>
 <section><div class="wrap cs">
 <div>
+<div class="mdash" data-mdash="invoices"></div>
 <h2>The challenge</h2><p>Every release was billed from its own sales order. Clients received many small invoices that were hard to match to their own programs, which slowed approval and payment.</p>
 <h2>How we achieved it</h2><ol><li>Redesigned the billing structure with SAP FICO, PS and MM consultants.</li><li>Set up one WBS per client program, with sub-WBS elements for each release.</li><li>Moved billing from sales orders to contract management, so one invoice covers the program for the period.</li></ol>
 <h2>What went into it</h2><p>Working sessions with the SAP functional teams, a new WBS design agreed with delivery, and migration of active billing to the contract-management structure.</p>
@@ -140,5 +143,6 @@ footer .brand{color:var(--white)}
 <span>Experienced controllers when you need them · Hyderabad, India</span>
 </div></footer>
 <script src="../assets/pointer.js" defer></script>
+<script src="../assets/motion.js" defer></script>
 </body>
 </html>

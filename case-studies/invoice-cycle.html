@@ -103,6 +103,8 @@ footer .brand{color:var(--white)}
 @media(max-width:860px){.cs{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/motion.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("mo");setTimeout(function(){if(!window.__mo)document.documentElement.classList.remove("mo")},3000)}</script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -120,6 +122,7 @@ footer .brand{color:var(--white)}
 </div></section>
 <section><div class="wrap cs">
 <div>
+<div class="mdash" data-mdash="cycle"></div>
 <h2>The challenge</h2><p>On a portfolio of 15 concurrent SAP implementation projects, every step of billing (timesheet validation, reconciliation and project manager approvals) started only after month-end. Invoices went out around day 15, which pushed cash collection out by the same amount and left month-end close crowded with work that could have been done earlier.</p>
 <h2>How we achieved it</h2><ol><li>Moved timesheet validation and reconciliation into the last week of the month, so close is only posting and sending.</li><li>Ran a pre-invoice checkpoint on the 25th that compares internal hours, client-portal hours and the draft invoice, and lists every exception with an owner and a due date.</li><li>Collected project manager approval on a draft invoice before month-end.</li><li>Fixed a calendar of cut-offs for project managers, finance and client invoicing portals, with escalation dates (for example, timesheets not approved by the 27th go to the delivery head).</li><li>Wrote it up as a month-end billing SOP with a RACI and KPIs, so it runs without depending on one person.</li></ol>
 <h2>What went into it</h2><p>A reconciliation workbook with macros for the exceptions list and hours-by-resource invoice backup, agreement from project managers to approve drafts early, and coordination with client PMs on dual-timesheet accounts. The change was proven on the projects we owned first, then adopted as the team standard.</p>
@@ -140,5 +143,6 @@ footer .brand{color:var(--white)}
 <span>Experienced controllers when you need them · Hyderabad, India</span>
 </div></footer>
 <script src="../assets/pointer.js" defer></script>
+<script src="../assets/motion.js" defer></script>
 </body>
 </html>

@@ -134,3 +134,6 @@ footer .flogo{display:block;height:64px;width:auto}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline-color:var(--navy)}
 .pfx .card::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(15,42,68,.06),transparent 60%)}
 .pfx .scard.cta::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(242,165,65,.16),transparent 60%)}
+
+/* Mobile: stop the contact form (long service names in the select) widening the page */
+.contact>*{min-width:0}select{max-width:100%;width:100%}

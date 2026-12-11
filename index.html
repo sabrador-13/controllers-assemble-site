@@ -88,6 +88,8 @@ footer .brand{color:var(--white)}
 @media(max-width:860px){nav ul{display:none}.g4,.g3,.g2,.about,.contact{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero .dial{display:none}}
 </style>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/motion.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("mo");setTimeout(function(){if(!window.__mo)document.documentElement.classList.remove("mo")},3000)}</script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -98,15 +100,19 @@ footer .brand{color:var(--white)}
 
 <main id="top">
 <section class="hero"><div class="wrap">
+<div class="hero-grid"><div class="hero-copy">
 <p class="kicker">Project &amp; finance controlling · Hyderabad, India</p>
 <h1>Experienced controllers when you need them</h1>
 <p class="sub">Budgeting, cost control, forecasting and reporting, on a contract basis. We plan, track and forecast your project finances, and teach your team to run them.</p>
 <div class="ctas"><a class="btn" href="#contact">Talk to us</a><a class="btn ghost" href="#services">See our services</a></div>
+</div>
+<div class="hero-dash"><div class="mdash" data-mdash="portfolio"></div></div>
+</div>
 <div class="stats">
-<div class="stat"><b>20+</b><span>years of combined experience</span></div>
-<div class="stat"><b>$80M+</b><span>annual billing portfolios managed</span></div>
-<div class="stat"><b>15+</b><span>concurrent projects controlled</span></div>
-<div class="stat"><b>98%</b><span>forecast accuracy, at best</span></div>
+<div class="stat"><b data-count="20" data-suffix="+">20+</b><span>years of combined experience</span></div>
+<div class="stat"><b data-count="80" data-prefix="$" data-suffix="M+">$80M+</b><span>annual billing portfolios managed</span></div>
+<div class="stat"><b data-count="15" data-suffix="+">15+</b><span>concurrent projects controlled</span></div>
+<div class="stat"><b data-count="98" data-suffix="%">98%</b><span>forecast accuracy, at best</span></div>
 </div>
 </div></section>
 
@@ -149,13 +155,14 @@ footer .brand{color:var(--white)}
 <h2>Results from our work</h2>
 <p class="lead">Examples from portfolios our team has controlled. Client names are kept confidential. Open any case for the details.</p>
 <div class="grid g3">
-<a class="card case scard" href="case-studies/invoice-cycle.html"><div class="num">15 days → 3–5 days</div><h3>Faster invoice cycle</h3><p>Moved reconciliation, timesheet validation and approvals ahead of month-end, cutting the time to invoice after month-end from about 15 days to 3–5. It became the team standard.</p><span class="tag">Billing · Process design</span><span class="more">Read the case →</span></a>
-<a class="card case scard" href="case-studies/billing-realization.html"><div class="num">82% → 95%+</div><h3>Higher billing realization</h3><p>A checkpoint on the 25th of each month caught unbilled hours, rate errors and pending change orders before invoicing, which raised billed-to-billable realization.</p><span class="tag">Cost control · Revenue</span><span class="more">Read the case →</span></a>
-<a class="card case scard" href="case-studies/milestone-slippage.html"><div class="num">3 in 10 → 1 in 10</div><h3>Fewer milestone slips</h3><p>A milestone acceptance check two weeks before invoicing, plus risk-flagged forecasting, cut projects with slipped milestones within a year.</p><span class="tag">Forecasting · Risk</span><span class="more">Read the case →</span></a>
-<a class="card case scard" href="case-studies/product-cost-control.html"><div class="num">~2% of target</div><h3>Product cost control</h3><p>Built the dashboard and hours tracking for a ~$8.5M annual product budget, flagged variance drivers monthly, and closed the year within about 2% of target.</p><span class="tag">Cost control · Reporting</span><span class="more">Read the case →</span></a>
-<a class="card case scard" href="case-studies/sap-invoicing.html"><div class="num">~60% fewer invoices</div><h3>Simpler SAP invoicing</h3><p>Restructured invoicing from sales orders to contract management, one WBS per client program, so clients got fewer, clearer invoices.</p><span class="tag">SAP · Billing</span><span class="more">Read the case →</span></a>
-<a class="card case scard" href="case-studies/project-setup.html"><div class="num">2 days → 20 min</div><h3>Faster project setup</h3><p>Redesigned a project-creation form with the system's developers, cutting project setup from about two business days to under 20 minutes.</p><span class="tag">PMO · Process design</span><span class="more">Read the case →</span></a>
+<a class="card case scard" href="case-studies/invoice-cycle.html"><div class="mdash mini" data-mdash="cycle"></div><div class="num">15 days → 3–5 days</div><h3>Faster invoice cycle</h3><p>Moved reconciliation, timesheet validation and approvals ahead of month-end, cutting the time to invoice after month-end from about 15 days to 3–5. It became the team standard.</p><span class="tag">Billing · Process design</span><span class="more">Read the case →</span></a>
+<a class="card case scard" href="case-studies/billing-realization.html"><div class="mdash mini" data-mdash="realization"></div><div class="num">82% → 95%+</div><h3>Higher billing realization</h3><p>A checkpoint on the 25th of each month caught unbilled hours, rate errors and pending change orders before invoicing, which raised billed-to-billable realization.</p><span class="tag">Cost control · Revenue</span><span class="more">Read the case →</span></a>
+<a class="card case scard" href="case-studies/milestone-slippage.html"><div class="mdash mini" data-mdash="milestones"></div><div class="num">3 in 10 → 1 in 10</div><h3>Fewer milestone slips</h3><p>A milestone acceptance check two weeks before invoicing, plus risk-flagged forecasting, cut projects with slipped milestones within a year.</p><span class="tag">Forecasting · Risk</span><span class="more">Read the case →</span></a>
+<a class="card case scard" href="case-studies/product-cost-control.html"><div class="mdash mini" data-mdash="productcost"></div><div class="num">~2% of target</div><h3>Product cost control</h3><p>Built the dashboard and hours tracking for a ~$8.5M annual product budget, flagged variance drivers monthly, and closed the year within about 2% of target.</p><span class="tag">Cost control · Reporting</span><span class="more">Read the case →</span></a>
+<a class="card case scard" href="case-studies/sap-invoicing.html"><div class="mdash mini" data-mdash="invoices"></div><div class="num">~60% fewer invoices</div><h3>Simpler SAP invoicing</h3><p>Restructured invoicing from sales orders to contract management, one WBS per client program, so clients got fewer, clearer invoices.</p><span class="tag">SAP · Billing</span><span class="more">Read the case →</span></a>
+<a class="card case scard" href="case-studies/project-setup.html"><div class="mdash mini" data-mdash="setup"></div><div class="num">2 days → 20 min</div><h3>Faster project setup</h3><p>Redesigned a project-creation form with the system's developers, cutting project setup from about two business days to under 20 minutes.</p><span class="tag">PMO · Process design</span><span class="more">Read the case →</span></a>
 </div>
+<p class="note">The charts on each case show the result with mock figures.</p>
 </div></section>
 
 <section id="team" class="alt"><div class="wrap">
@@ -232,5 +239,6 @@ footer .brand{color:var(--white)}
 <span>Experienced controllers when you need them · Hyderabad, India</span>
 </div></footer>
 <script src="assets/pointer.js" defer></script>
+<script src="assets/motion.js" defer></script>
 </body>
 </html>
