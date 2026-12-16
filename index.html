@@ -89,17 +89,18 @@ footer .brand{color:var(--white)}
 </style>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/enhance.css">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("mo");setTimeout(function(){if(!window.__mo)document.documentElement.classList.remove("mo")},3000)}</script>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#top" aria-label="Controllers, Assemble home"><img src="assets/logo/horizontal-colour.svg" alt="Controllers, Assemble" width="123" height="48"></a>
-<nav><ul><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#cases">Case studies</a></li><li><a href="#team">Team</a></li><li><a href="samples.html">Samples</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<nav><ul><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#cases">Case studies</a></li><li><a href="#team">Team</a></li><li><a href="samples.html">Samples</a></li><li><a href="#engage">Work with us</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 <a class="btn" href="#contact">Talk to us</a>
 </div></header>
 
 <main id="top">
-<section class="hero"><div class="wrap">
+<section class="hero" data-vanta><div class="wrap">
 <div class="hero-grid"><div class="hero-copy">
 <p class="kicker">Project &amp; finance controlling · Hyderabad, India</p>
 <h1>Experienced controllers when you need them</h1>
@@ -131,6 +132,56 @@ footer .brand{color:var(--white)}
 <a class="card scard cta" href="#contact"><div class="hl" data-hairline="query" aria-label="A question mark that turns toward the pointer"></div><h3>Not sure where to start?</h3><p>Book a short discovery call. We will look at where your project finances need attention and suggest the right mix of services.</p><span class="btn" style="margin-top:14px">Book a call</span></a>
 
 </div>
+</div></section>
+
+<section id="how" class="alt"><div class="wrap">
+<p class="eyebrow">How we work</p>
+<h2>One month of cost control, step by step</h2>
+<p class="lead">This is the routine we run on every project we control. Scroll through it and watch a cost report come together.</p>
+<div class="how">
+<ol class="how-steps">
+<li class="how-step"><h3>Build the budget</h3><p>We build the budget from the resource plan, with a cost code for every line of the work breakdown.</p><span class="tool">Cost control and budgeting</span></li>
+<li class="how-step"><h3>Book actuals and commitments</h3><p>Every month, actual costs and open orders go against the budget, so you see what is spent and what is already promised.</p><span class="tool">Budget vs actuals</span></li>
+<li class="how-step"><h3>Forecast the estimate at completion</h3><p>We update the cost to complete for every line, which gives the estimate at completion and shows where the project is heading.</p><span class="tool">Forecasting: EAC, cash and cost to complete</span></li>
+<li class="how-step"><h3>Explain every variance</h3><p>Lines heading over budget are flagged before month-end, each with a cause, an owner and an action.</p><span class="tool">Variance analysis and management reporting</span></li>
+</ol>
+<div class="how-vis"><div class="cr" role="img" aria-label="Mock cost report: budget $787k, actual to date $352k, estimate at completion $831k, forecast overrun $44k. Design and build and data migration are flagged.">
+<div class="cr-head"><b>Cost report · June</b><span class="cr-tag">Mock data</span></div>
+<div class="cr-kpis">
+<div><span>Budget</span><b data-k="bud" data-to="787">$787k</b></div>
+<div><span>Actual to date</span><b data-k="act" data-to="352">$352k</b></div>
+<div><span>Estimate at completion</span><b data-k="eac" data-to="831">$831k</b></div>
+<div class="neg"><span>Variance</span><b data-k="var" data-to="-44">−$44k</b></div>
+</div>
+<div class="cr-rows">
+<div class="cr-row"><span class="nm">Project management</span><div class="cr-track"><i class="cr-bud" style="width:30.00%"></i><i class="cr-act" style="width:15.50%"></i><i class="cr-fc" style="left:15.50%;width:15.25%"></i></div><span class="vr neg">−$3k</span></div>
+<div class="cr-row"><span class="nm">Design and build</span><div class="cr-track"><i class="cr-bud" style="width:85.00%"></i><i class="cr-act" style="width:42.75%"></i><i class="cr-fc over" style="left:42.75%;width:51.25%"></i><i class="cr-flag" style="left:94.00%"></i></div><span class="vr neg">−$36k</span></div>
+<div class="cr-row"><span class="nm">Data migration</span><div class="cr-track"><i class="cr-bud" style="width:27.00%"></i><i class="cr-act" style="width:19.50%"></i><i class="cr-fc over" style="left:19.50%;width:13.00%"></i><i class="cr-flag" style="left:32.50%"></i></div><span class="vr neg">−$22k</span></div>
+<div class="cr-row"><span class="nm">Testing</span><div class="cr-track"><i class="cr-bud" style="width:27.50%"></i><i class="cr-act" style="width:5.25%"></i><i class="cr-fc" style="left:5.25%;width:23.00%"></i></div><span class="vr neg">−$3k</span></div>
+<div class="cr-row"><span class="nm">Training and change</span><div class="cr-track"><i class="cr-bud" style="width:17.25%"></i><i class="cr-act" style="width:5.00%"></i><i class="cr-fc" style="left:5.00%;width:11.00%"></i></div><span class="vr">+$5k</span></div>
+<div class="cr-row"><span class="nm">Contingency</span><div class="cr-track"><i class="cr-bud" style="width:10.00%"></i><i class="cr-act" style="width:0.00%"></i><i class="cr-fc" style="left:0.00%;width:6.25%"></i></div><span class="vr">+$15k</span></div>
+</div>
+<div class="cr-legend"><span><i style="background:#EEF1F4;outline:1px solid #9DB8D6"></i>Budget</span><span><i style="background:#3E6E9E"></i>Actual</span><span><i style="background:rgba(62,110,158,.4)"></i>Forecast</span><span><i style="background:#F2A541"></i>Forecast over budget</span></div>
+<div class="cr-note"><b>Design and build, $36k over.</b> Owner: K. Mehta. Action: get the extra interface change decided at the next steering meeting.</div>
+<p class="cr-foot">Same sample project as our free template below. All figures are fictional.</p>
+</div></div>
+</div>
+</div></section>
+
+<section id="phases"><div class="wrap">
+<p class="eyebrow">Across the project</p>
+<h2>What we do at each stage of a project</h2>
+<p class="lead">From the first estimate to the final invoice, this is where each part of our work comes in.</p>
+<div class="pm-wrap" data-lenis-prevent-horizontal><table class="pm">
+<thead><tr><th scope="col">Area</th><th scope="col">Initiation<small>Scope and funding</small></th><th scope="col">Planning<small>The baseline</small></th><th scope="col">Execution<small>Delivery</small></th><th scope="col">Monitoring<small>Every month</small></th><th scope="col">Close-out<small>Final account</small></th></tr></thead>
+<tbody>
+<tr><th scope="row">Budget and cost</th><td>Cost estimate checked against scope and funding</td><td>Budget built from the resource plan, with cost codes for each work package</td><td>Actuals and commitments booked against the budget</td><td>Budget vs actuals and a cost report every month</td><td>Final cost reconciled to the budget</td></tr>
+<tr><th scope="row">Forecasting</th><td class="none">—</td><td>Cash phasing set from the schedule</td><td>Cost to complete updated as the work moves</td><td>EAC, cost to complete and cash timing, with risks flagged before month-end</td><td>Final forecast closed against actuals</td></tr>
+<tr><th scope="row">Reporting</th><td>Reporting needs and KPIs agreed</td><td>Report pack and dashboard set up</td><td class="none">—</td><td>Monthly pack that explains why the numbers moved, with an owner and action for each variance</td><td>Close-out report</td></tr>
+<tr><th scope="row">Change control</th><td class="none">—</td><td>Change process and approvals agreed</td><td>Change orders priced and approved</td><td>Approved changes carried into the budget and forecast</td><td>Open changes closed out</td></tr>
+<tr><th scope="row">Billing and margin</th><td>Billing terms checked against the contract</td><td>Billing milestones and rates set up</td><td>Hours, costs and billing tracked per project</td><td>Pre-invoice checks and margin per project</td><td>Final invoice and project margin</td></tr>
+</tbody></table></div>
+<p class="pm-key">On a small screen, swipe the table sideways to see every stage.</p>
 </div></section>
 
 <section id="about" class="alt"><div class="wrap about">
@@ -205,13 +256,71 @@ footer .brand{color:var(--white)}
 </div>
 </div></section>
 
-<section id="testimonials"><div class="wrap">
+
+<section id="template" class="alt"><div class="wrap tpl" data-form-box>
+<div>
+<p class="eyebrow">Free template</p>
+<h2>Project cost report and EAC template</h2>
+<p class="lead" style="margin-bottom:0">A working Excel cost report with the formulas already in place, filled with a fictional sample project so you can see how it runs.</p>
+<ul>
+<li>Budget vs actuals by cost line, with committed cost</li>
+<li>EAC, CPI and variance at completion, flagged Over, Watch or On track</li>
+<li>A change log that updates the current budget by itself</li>
+<li>Monthly phasing, with checks that tie back to the cost report</li>
+<li>Variance notes with a cause, an owner and an action</li>
+</ul>
+<form method="post" action="https://api.web3forms.com/submit" class="tpl-form" data-inline data-soft>
+<input type="hidden" name="access_key" value="fcbdc01c-cafa-4521-9694-59263cd99dfb">
+<input type="hidden" name="subject" value="Template download: Project cost report and EAC">
+<input type="hidden" name="from_name" value="Controllers, Assemble website">
+<input type="hidden" name="redirect" value="https://controllersassemble.com/assets/templates/project-cost-report-eac-template.xlsx">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Work email<input type="email" name="email" required autocomplete="email"></label>
+<button class="btn" type="submit">Get the template</button>
+</form>
+<div class="tpl-done">Thanks. Your download should start now. If it doesn't, <a href="assets/templates/project-cost-report-eac-template.xlsx" download data-autodl>download the template</a>.</div>
+<p class="tpl-small">Excel file, also opens in Google Sheets. Your name and email come to our team so we can follow up.</p>
+</div>
+<div class="sheet" aria-hidden="true">
+<div class="sheet-bar"><span>Read me</span><span class="on">Cost report</span><span>Monthly forecast</span><span>Change log</span><span>Variance notes</span></div>
+<table>
+<tr><th>Cost line</th><th>Budget</th><th>Actual</th><th>EAC</th><th>CPI</th><th>Variance</th><th>Flag</th></tr>
+<tr><td>Project management</td><td>120,000</td><td>62,000</td><td>123,000</td><td>0.97</td><td>(3,000)</td><td><span class="fl watch">Watch</span></td></tr>
+<tr><td>Design and build</td><td>340,000</td><td>171,000</td><td>376,000</td><td>0.89</td><td>(36,000)</td><td><span class="fl over">Over</span></td></tr>
+<tr><td>Data migration</td><td>108,000</td><td>78,000</td><td>130,000</td><td>0.83</td><td>(22,000)</td><td><span class="fl over">Over</span></td></tr>
+<tr><td>Testing</td><td>110,000</td><td>21,000</td><td>113,000</td><td>1.05</td><td>(3,000)</td><td><span class="fl watch">Watch</span></td></tr>
+<tr><td>Training and change</td><td>69,000</td><td>20,000</td><td>64,000</td><td>1.03</td><td>5,000</td><td><span class="fl ok">On track</span></td></tr>
+<tr><td>Contingency</td><td>40,000</td><td>–</td><td>25,000</td><td></td><td>15,000</td><td><span class="fl ok">On track</span></td></tr>
+<tr class="tot"><td>Total</td><td>787,000</td><td>352,000</td><td>831,000</td><td>0.91</td><td>(44,000)</td><td><span class="fl over">Over</span></td></tr>
+</table>
+</div>
+</div></section>
+
+<section id="engage"><div class="wrap eng">
+<p class="eyebrow">Ways to work with us</p>
+<h2>Shaped around your projects</h2>
+<p class="lead">There is no minimum term. Each engagement runs for as long as you need it, and pricing depends on the scope of your projects.</p>
+<div class="eng-first">
+<div><p class="tag">Recommended first step</p><h3>Start with a discovery meeting</h3><p>We meet to understand what you need, look at where your project finances need attention, and work out what we can do for you.</p></div>
+<div class="ctas"><a class="btn" href="#contact">Book a meeting</a></div>
+</div>
+<!-- Placeholder points under each engagement: taken from the service descriptions. Edit freely. -->
+<div class="grid g4">
+<div class="card"><h3>Project health check</h3><p>A review of your budgets, forecasts and reporting.</p><ul><li>Budgets and forecasts reviewed</li><li>Reporting and controls checked</li><li>A suggested mix of services</li></ul><div class="terms"><span><b>Duration:</b> based on your need</span><span><b>Price:</b> on request, by scope</span></div></div>
+<div class="card"><h3>Part-time controller</h3><p>A controller on your projects for as long as you need one.</p><ul><li>Budget vs actuals and cost reports every month</li><li>EAC, cost to complete and cash timing</li><li>Variance reporting with owners and actions</li></ul><div class="terms"><span><b>Duration:</b> based on your need</span><span><b>Price:</b> on request, by scope</span></div></div>
+<div class="card"><h3>Controls setup</h3><p>The routine, templates and trackers your team will run.</p><ul><li>Month-end routine, approvals and checks</li><li>Excel and Power BI tools to run it</li><li>Processes your team runs without us</li></ul><div class="terms"><span><b>Duration:</b> based on your need</span><span><b>Price:</b> on request, by scope</span></div></div>
+<div class="card"><h3>Team training</h3><p>For your project managers, analysts and new controllers.</p><ul><li>The financial processes they own</li><li>Budgeting, forecasting and reporting</li><li>Change control and billing</li></ul><div class="terms"><span><b>Duration:</b> based on your need</span><span><b>Price:</b> on request, by scope</span></div></div>
+</div>
+</div></section>
+
+<section id="testimonials" class="alt"><div class="wrap">
 <p class="eyebrow">Testimonials</p>
 <h2>In their words</h2>
 <div class="card placeholder"><p class="quote">Client testimonials are coming soon.</p></div>
 </div></section>
 
-<section id="contact" class="alt"><div class="wrap contact">
+<section id="contact"><div class="wrap contact">
 <div>
 <p class="eyebrow">Contact</p>
 <h2>Tell us what you need controlled</h2>
@@ -227,18 +336,38 @@ footer .brand{color:var(--white)}
 <label>Work email<input type="email" name="email" required></label>
 <label>Company<input name="company"></label>
 <label>What do you need help with?
-<select name="service"><option>Cost control and budgeting</option><option>Forecasting: EAC, cash and cost to complete</option><option>Variance analysis and management reporting</option><option>Project financials and change control</option><option>Controls setup: procedures, templates and trackers</option><option>In-house team training</option><option>Document control</option><option>Not sure yet</option></select></label>
+<select name="service"><option>Discovery meeting</option><option>Cost control and budgeting</option><option>Forecasting: EAC, cash and cost to complete</option><option>Variance analysis and management reporting</option><option>Project financials and change control</option><option>Controls setup: procedures, templates and trackers</option><option>In-house team training</option><option>Document control</option><option>Not sure yet</option></select></label>
 <label>Message<textarea name="message"></textarea></label>
 <button class="btn" type="submit">Send message</button>
 </form>
 </div></section>
 </main>
 
+<section class="signup" data-form-box><div class="wrap row">
+<div><h2>Get our posts by email</h2><p>Short posts on project controls, cost control, EAC and Excel, from our team.</p></div>
+<div>
+<form method="post" action="https://api.web3forms.com/submit" data-inline>
+<input type="hidden" name="access_key" value="fcbdc01c-cafa-4521-9694-59263cd99dfb">
+<input type="hidden" name="subject" value="Email sign-up for posts">
+<input type="hidden" name="from_name" value="Controllers, Assemble website">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+<input type="email" name="email" required placeholder="Your work email" aria-label="Your work email" autocomplete="email">
+<button class="btn" type="submit">Sign up</button>
+</form>
+<p class="done">Thanks, we have your email.</p>
+<p class="form-err">That didn't go through. Please try again, or use the contact form.</p>
+</div>
+</div></section>
+
 <footer><div class="wrap row">
 <img class="flogo" src="assets/logo/horizontal-reversed.svg" alt="Controllers, Assemble" width="123" height="48">
 <span>Experienced controllers when you need them · Hyderabad, India</span>
 </div></footer>
+<script src="assets/vendor/lenis-1.3.31.min.js" defer></script>
+<script src="assets/vendor/gsap-3.15.1.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger-3.15.1.min.js" defer></script>
 <script src="assets/pointer.js" defer></script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/enhance.js" defer></script>
 </body>
 </html>
